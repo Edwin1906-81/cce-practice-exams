@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCE Practice Exam 7</title>
+<style>
+:root{--hdr:#1f3a64;--hdr2:#2c4f85;--bg:#eef1f5;--card:#fff;--line:#d5dbe3;--text:#1b2430;--muted:#5f6c7b;
+  --ok:#1f8a4c;--okbg:#e6f4ec;--bad:#c62f2f;--badbg:#fbeaea;--sel:#e8effa;--accent:#2c6bc9;--flag:#e08a00}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:16px}
+button{font:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+a{color:var(--accent)}
+
+/* ---------- start / results pages ---------- */
+.page{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+.brand{background:var(--hdr);color:#fff;padding:14px 18px;border-radius:10px 10px 0 0}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand h1{margin:0;font-size:1.35em}
+.logo{display:inline-flex;background:#fff;border-radius:8px;padding:4px 8px;flex:0 0 auto;line-height:0}
+.logo img{height:44px;width:auto;display:block}
+.top .logo{padding:3px 6px;border-radius:6px}
+.top .logo img{height:30px}
+@media (max-width:760px){.logo img{height:34px}.top .logo img{height:24px}.top{padding:6px}.top .l,.top .r{gap:6px}.ic{padding:6px 9px}.timer{font-size:.85em;padding:4px 6px}.flagbtn{padding:6px 7px}}
+.brand p{margin:4px 0 0;opacity:.85;font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0 0 10px 10px;padding:20px;margin-bottom:18px}
+.card.solo{border-radius:10px}
+.card h2{margin:0 0 12px;font-size:1.1em}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.field label{display:block;font-size:.85em;color:var(--muted);margin-bottom:4px}
+.field input{width:100%;max-width:360px;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.mode{border:2px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;text-align:left}
+.mode b{display:block;margin-bottom:4px}
+.mode span{font-size:.88em;color:var(--muted)}
+.mode.on{border-color:var(--accent);background:var(--sel)}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:11px 20px;font-weight:700}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.sm{padding:6px 12px;font-size:.85em}
+.btn.red{background:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.9em}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82em;text-transform:uppercase;letter-spacing:.03em}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#f6f8fb}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.78em;font-weight:700;color:#fff}
+.pill.ok{background:var(--ok)}.pill.bad{background:var(--bad)}.pill.om{background:#8a96a6}
+.scorebox{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.big{font-size:3em;font-weight:800;color:var(--hdr);line-height:1}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--bg);border-radius:8px;padding:10px 14px;min-width:96px}
+.stat b{display:block;font-size:1.3em}
+.stat span{font-size:.8em;color:var(--muted)}
+.meter{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;display:flex;margin:14px 0 4px}
+.meter i{display:block;height:100%}
+.muted{color:var(--muted);font-size:.88em}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.scroll{overflow-x:auto}
+
+/* ---------- exam interface ---------- */
+.shell{display:flex;flex-direction:column;height:100vh}
+.top{background:var(--hdr);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;gap:8px;flex:0 0 auto}
+.top .l,.top .r{display:flex;align-items:center;gap:10px;flex:1}
+.top .r{justify-content:flex-end}
+.top .c{display:flex;gap:4px}
+.item{font-weight:700;font-size:.95em;white-space:nowrap}
+.qid{font-size:.75em;opacity:.8;white-space:nowrap}
+.ic{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:6px 12px;font-size:1em;line-height:1}
+.ic:hover:not(:disabled){background:var(--hdr2)}
+.flagbtn{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:6px 10px;font-size:.85em;white-space:nowrap}
+.flagbtn.on{background:var(--flag);border-color:var(--flag)}
+.timer{font-family:"Courier New",monospace;font-weight:700;background:rgba(0,0,0,.2);padding:5px 10px;border-radius:6px;white-space:nowrap}
+.timer.low{background:var(--bad)}
+.body{flex:1;display:flex;min-height:0}
+.nav{width:76px;background:#fff;border-right:1px solid var(--line);overflow-y:auto;flex:0 0 auto}
+.nav button{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;border:0;border-bottom:1px solid #edf0f4;background:#fff;padding:9px 4px;font-size:.88em;position:relative}
+.nav button.cur{background:var(--sel);font-weight:700;box-shadow:inset 4px 0 0 var(--accent)}
+.nav button.ans:not(.rv)::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);position:absolute;right:8px}
+.nav button.rv.ok{color:var(--ok)}
+.nav button.rv.bad{color:var(--bad)}
+.nav .fl{color:var(--flag);font-size:.85em}
+.main{flex:1;overflow-y:auto;padding:22px 26px 40px;background:#fff}
+.qwrap{max-width:860px}
+.stem{line-height:1.6;margin:0 0 16px;font-size:1.02em}
+.media{margin:0 0 18px;display:grid;gap:10px;max-width:640px}
+.media img,.media video{width:100%;border:1px solid var(--line);border-radius:4px;background:#000;display:block}
+.media .frame{position:relative;padding-top:56.25%}
+.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.choices{border:1px solid var(--line);border-radius:4px;max-width:640px;margin-bottom:16px}
+.ch{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #edf0f4;padding:11px 12px;line-height:1.45}
+.ch:last-child{border-bottom:0}
+.ch:hover:not(:disabled){background:#f6f8fb}
+.ch:disabled{cursor:default;color:inherit;opacity:1}
+.radio{flex:0 0 18px;height:18px;border:2px solid #8a96a6;border-radius:50%;margin-top:2px;position:relative}
+.ch.sel .radio{border-color:var(--accent)}
+.ch.sel .radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.ch .mk{flex:0 0 20px;font-weight:800;text-align:center}
+.ch.ok{background:var(--okbg)} .ch.ok .mk{color:var(--ok)}
+.ch.bad{background:var(--badbg)} .ch.bad .mk{color:var(--bad)}
+.ch.strike .txt{text-decoration:line-through;color:#9aa5b3}
+.hint{font-size:.8em;color:var(--muted);margin:-8px 0 16px}
+.exp{border-top:3px solid var(--hdr);padding-top:16px;margin-top:8px}
+.verdict{font-weight:700;font-size:1.05em;margin-bottom:10px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}.verdict.om{color:var(--muted)}
+.exp h3{margin:0 0 8px;font-size:1em;color:var(--hdr)}
+.exp p{line-height:1.6;margin:0 0 10px}
+.obj{background:#f2f6fc;border-left:4px solid var(--hdr);padding:10px 14px;margin:14px 0}
+.obj b{display:block;color:var(--hdr);font-size:.82em;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.refs{font-size:.8em;color:var(--muted)}
+.bot{background:var(--hdr);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px;flex:0 0 auto}
+.bot .lab{font-size:.85em;opacity:.85}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:6px;font-size:.9em;z-index:9}
+.modalbg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}
+.modal{background:#fff;border-radius:10px;padding:20px;max-width:380px;width:100%}
+.modal h3{margin:0 0 8px}
+.modal .actions{justify-content:flex-end}
+
+@media (max-width:760px){
+  .nav{position:absolute;top:48px;bottom:48px;left:0;z-index:5;box-shadow:2px 0 8px rgba(0,0,0,.15);display:none}
+  .nav.open{display:block}
+  .main{padding:16px 14px 30px}
+  .qid{display:none}
+  .modes{grid-template-columns:1fr}
+  .hidesm{display:none}
+}
+@media (min-width:761px){#navbtn{display:none}}
+@media print{
+  body{background:#fff}
+  .noprint{display:none!important}
+  .card{border:0;padding:0}
+  .page{padding:0}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =====================================================================
+   EXAM CONTENT. To add a clip or image to a question, paste the link into
+   that question's video: "" (YouTube, Vimeo, .mp4) or image: "" (image file URL).
+   Open the page with ?edit at the end of the URL to see every empty media slot.
+   ===================================================================== */
+const QUIZ = {
+ "id": "cce-practice-exam-7",
+ "title": "CCE Practice Exam 7",
+ "subtitle": "Pulmonary POCUS | Critical Care Echocardiography Board-Style Practice Exam | 50 questions",
+ "secondsPerQuestion": 84,
+ "logo": "",
+ "questions": [
+  {
+   "id": "PE7-01",
+   "topic": "Myocardial strain",
+   "stem": "A patient receiving anthracyclines has an LVEF of 58% and an average global longitudinal strain of −12%. How should this be interpreted?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Normal LV function because EF is normal",
+    "GLS is reduced, suggesting subclinical LV dysfunction",
+    "GLS is supranormal",
+    "Strain cannot be interpreted when EF is normal"
+   ],
+   "answer": "B",
+   "explanation": [
+    "Normal GLS is about −20%; values less negative than about −16% to −18% are abnormal. Strain detects longitudinal dysfunction before EF falls.",
+    "Vendor-specific normal values apply, so serial studies should use the same machine and software."
+   ],
+   "objective": "Normal GLS is about −20%; a less negative value suggests subclinical dysfunction.",
+   "refs": "Study Guide Ch 1, Systolic function",
+   "mediaNote": "Bull's-eye strain map with reduced longitudinal strain"
+  },
+  {
+   "id": "PE7-02",
+   "topic": "LV quantification",
+   "stem": "Compared with 2D biplane Simpson, what is the main advantage and limitation of 3D echocardiographic LV volumes?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "More accurate (no foreshortening or geometric assumptions) but lower temporal resolution",
+    "Higher frame rate but more geometric assumptions",
+    "Independent of image quality",
+    "Measures only the basal segments"
+   ],
+   "answer": "A",
+   "explanation": [
+    "3DE avoids apical foreshortening and geometric assumptions, giving more accurate and reproducible volumes when image quality allows.",
+    "Limitations are lower temporal resolution, dependence on image quality and fewer normal-value data."
+   ],
+   "objective": "3DE volumes avoid foreshortening and geometric assumptions; temporal resolution is lower.",
+   "refs": "Study Guide Ch 1, 3D echocardiography",
+   "mediaNote": "Full-volume 3D LV dataset with a cast"
+  },
+  {
+   "id": "PE7-03",
+   "topic": "LV systolic function",
+   "stem": "On the CW MR jet, the time from 1 m/s to 3 m/s is 24 ms. What is LV dP/dt?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "About 750 mmHg/s, reduced",
+    "About 400 mmHg/s, severely reduced",
+    "About 2,700 mmHg/s, hyperdynamic only with inotropes",
+    "About 1,333 mmHg/s, normal"
+   ],
+   "answer": "D",
+   "explanation": [
+    "dP/dt = 32 mmHg ÷ 0.024 s ≈ 1,333 mmHg/s.",
+    "Values above about 1,000 to 1,200 mmHg/s are normal; below about 1,000 suggests reduced contractility."
+   ],
+   "objective": "LV dP/dt = 32 mmHg ÷ time (s) from 1 to 3 m/s; normal above about 1,200 mmHg/s.",
+   "refs": "Study Guide Ch 1, dP/dt",
+   "mediaNote": "CW MR jet with calipers at 1 and 3 m/s"
+  },
+  {
+   "id": "PE7-04",
+   "topic": "Diastolic function",
+   "stem": "Mitral E velocity is 90 cm/s, septal e′ 5 cm/s and lateral e′ 8 cm/s. What is the average E/e′ and interpretation?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "About 18, elevated",
+    "About 11, normal with high e′",
+    "About 13.8, not in the elevated range (above 14)",
+    "About 9, low filling pressure"
+   ],
+   "answer": "C",
+   "explanation": [
+    "Average e′ = (5 + 8) ÷ 2 = 6.5 cm/s; E/e′ = 90 ÷ 6.5 ≈ 13.8.",
+    "An average E/e′ above 14 suggests elevated LV filling pressure; 8 or less suggests normal pressure. Values in between need other parameters (LAVI, TR velocity)."
+   ],
+   "objective": "Average E/e′ above 14 suggests elevated filling pressure.",
+   "refs": "Study Guide Ch 2, Tissue Doppler",
+   "mediaNote": "Mitral inflow with septal and lateral tissue Doppler"
+  },
+  {
+   "id": "PE7-05",
+   "topic": "LA pressure",
+   "stem": "Using the Nagueh equation, what is the estimated LA pressure when average E/e′ is 15?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "About 10 mmHg",
+    "About 20 mmHg",
+    "About 15 mmHg",
+    "About 30 mmHg"
+   ],
+   "answer": "B",
+   "explanation": [
+    "LAP = 1.24 × (E/e′) + 1.9 = 1.24 × 15 + 1.9 ≈ 20.5 mmHg. The simpler bedside version, LAP ≈ E/e′ + 4, gives 19 mmHg.",
+    "These estimates are less reliable with annular calcification, mitral disease, prosthetic valves and constriction."
+   ],
+   "objective": "Nagueh: LAP = 1.24 × E/e′ + 1.9.",
+   "refs": "Study Guide Ch 19, Left atrial pressure",
+   "mediaNote": ""
+  },
+  {
+   "id": "PE7-06",
+   "topic": "Pregnancy and heart disease",
+   "stem": "A woman with prior peripartum cardiomyopathy and a current LVEF of 40% asks about a future pregnancy. What is her modified WHO class?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "WHO IV, pregnancy not advised",
+    "WHO I",
+    "WHO II",
+    "WHO II–III"
+   ],
+   "answer": "A",
+   "explanation": [
+    "Previous peripartum cardiomyopathy with any residual LV dysfunction is modified WHO class IV, where pregnancy is not advised.",
+    "Prior PPCM without residual dysfunction is WHO III; moderate LV dysfunction (EF 30–45%) alone is also WHO III."
+   ],
+   "objective": "Prior PPCM with any residual LV dysfunction is modified WHO class IV.",
+   "refs": "Study Guide Ch 18.3, Modified WHO classification",
+   "mediaNote": ""
+  },
+  {
+   "id": "PE7-07",
+   "topic": "Masses and thrombi",
+   "stem": "On TEE for cardioversion, the LA appendage contains dense swirling echoes. After an ultrasound enhancing agent, the appendage fills completely without a filling defect. What does this indicate?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "LA appendage thrombus",
+    "Tumor in the appendage",
+    "Pectinate muscle artifact only",
+    "Spontaneous echo contrast without thrombus"
+   ],
+   "answer": "D",
+   "explanation": [
+    "Spontaneous echo contrast (smoke) reflects blood stasis with rouleaux. Complete opacification of the appendage by an enhancing agent without a filling defect argues against thrombus.",
+    "Severe smoke and low LAA emptying velocity (below 20 cm/s) still mark a high thromboembolic risk."
+   ],
+   "objective": "Complete LAA opacification with contrast and no filling defect excludes thrombus.",
+   "refs": "Study Guide Ch 15.4, Spontaneous echo contrast",
+   "mediaNote": "TEE LAA view before and after an enhancing agent"
+  },
+  {
+   "id": "PE7-08",
+   "topic": "Masses and thrombi",
+   "stem": "An LV apical mass shows no uptake of an ultrasound enhancing agent. What is it most likely?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Vascular tumor",
+    "Normal trabeculation",
+    "Thrombus",
+    "Myxoma"
+   ],
+   "answer": "C",
+   "explanation": [
+    "Thrombi are avascular and do not take up contrast. Most tumors are vascular and enhance.",
+    "Low-MI contrast imaging also improves detection of apical thrombus when the apex is poorly seen."
+   ],
+   "objective": "Thrombus does not enhance with contrast; vascular tumors do.",
+   "refs": "Study Guide Ch 15.4, LV tumors",
+   "mediaNote": "Contrast A4C with a nonenhancing apical mass"
+  },
+  {
+   "id": "PE7-09",
+   "topic": "RV function",
+   "stem": "In pulmonary arterial hypertension, which pattern of RV indices is common?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Reduced TAPSE with a normal FAC",
+    "Preserved TAPSE with a reduced fractional area change",
+    "All indices normal until syncope",
+    "Increased FAC with RV dilation"
+   ],
+   "answer": "B",
+   "explanation": [
+    "In PAH, longitudinal function (TAPSE, S′) can be relatively preserved while radial and global function (FAC) is reduced.",
+    "After cardiac surgery the opposite occurs: TAPSE and S′ fall while FAC stays near normal."
+   ],
+   "objective": "In PAH, TAPSE may be preserved while FAC is reduced; after cardiac surgery, the reverse.",
+   "refs": "Study Guide Ch 3, RV function",
+   "mediaNote": "RV-focused A4C with M-mode TAPSE and traced RV areas"
+  },
+  {
+   "id": "PE7-10",
+   "topic": "RV size",
+   "stem": "The proximal RVOT diameter in the parasternal short axis is 38 mm. How is it interpreted?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Dilated (above 35 mm)",
+    "Normal",
+    "Mildly small",
+    "Cannot be measured in PSAX"
+   ],
+   "answer": "A",
+   "explanation": [
+    "The proximal RVOT is dilated above 35 mm; the distal RVOT is dilated above 27 mm.",
+    "RV basal diameter above 41 mm and mid diameter above 35 mm also define RV dilation."
+   ],
+   "objective": "Proximal RVOT above 35 mm or distal RVOT above 27 mm is dilated.",
+   "refs": "Study Guide Ch 3, RV size",
+   "mediaNote": "PSAX at the aortic valve level with RVOT calipers"
+  },
+  {
+   "id": "PE7-11",
+   "topic": "Pulmonary hypertension",
+   "stem": "PW Doppler in the RVOT shows an acceleration time of 80 ms at a heart rate of 75. Using mPAP = 79 − 0.45 × AT, what is the estimated mean PA pressure?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "About 25 mmHg",
+    "About 79 mmHg",
+    "About 15 mmHg",
+    "About 43 mmHg"
+   ],
+   "answer": "D",
+   "explanation": [
+    "mPAP = 79 − (0.45 × 80) = 79 − 36 = 43 mmHg.",
+    "Acceleration time is valid at heart rates of about 60 to 100 bpm; below 80 to 90 ms usually indicates pulmonary hypertension."
+   ],
+   "objective": "mPAP ≈ 79 − 0.45 × PA acceleration time.",
+   "refs": "Study Guide Ch 14.2, Mean PA pressure",
+   "mediaNote": "PW RVOT with acceleration time measured"
+  },
+  {
+   "id": "PE7-12",
+   "topic": "Pulmonary pressures",
+   "stem": "PASP is 50 mmHg and PA end-diastolic pressure is 20 mmHg. What is the mean PA pressure?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "35 mmHg",
+    "25 mmHg",
+    "30 mmHg",
+    "40 mmHg"
+   ],
+   "answer": "C",
+   "explanation": [
+    "Mean PAP = (PASP + 2 × PADP) ÷ 3 = (50 + 40) ÷ 3 = 30 mmHg.",
+    "Other estimates include 0.6 × PASP + 2 mmHg, TR mean gradient + RAP, and the RVOT acceleration-time regression."
+   ],
+   "objective": "Mean PAP = (PASP + 2 × PADP) ÷ 3.",
+   "refs": "Study Guide Ch 19, Mean PA pressure",
+   "mediaNote": ""
+  },
+  {
+   "id": "PE7-13",
+   "topic": "LV filling pressure",
+   "stem": "A patient with chronic AR has diastolic BP 50 mmHg and an AR end-diastolic velocity of 3 m/s. What is the estimated LVEDP?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "36 mmHg",
+    "14 mmHg",
+    "26 mmHg",
+    "4 mmHg"
+   ],
+   "answer": "B",
+   "explanation": [
+    "LVEDP = DBP − 4 × (AR end-diastolic velocity)² = 50 − 36 = 14 mmHg.",
+    "A very low AR end-diastolic velocity indicates near-equalization of aortic and LV pressure, as in acute severe AR."
+   ],
+   "objective": "LVEDP = DBP − 4 × (AR end-diastolic velocity)².",
+   "refs": "Study Guide Ch 19, LVEDP",
+   "mediaNote": "CW AR signal with the end-diastolic velocity marked"
+  },
+  {
+   "id": "PE7-14",
+   "topic": "Aortic stenosis",
+   "stem": "Which set of findings is consistent with severe aortic stenosis?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Vmax 4.2 m/s, mean gradient 45 mmHg, AVA 0.8 cm²",
+    "Vmax 3.2 m/s, mean gradient 25 mmHg, AVA 1.3 cm²",
+    "Vmax 2.5 m/s, mean gradient 12 mmHg, AVA 1.8 cm²",
+    "Vmax 3.6 m/s, mean gradient 30 mmHg, AVA 1.2 cm²"
+   ],
+   "answer": "A",
+   "explanation": [
+    "Severe AS: Vmax 4.0 m/s or more, mean gradient 40 mmHg or more, AVA 1.0 cm² or less (indexed 0.6 cm²/m² or less), dimensionless index below 0.25.",
+    "Moderate AS is Vmax 3.0 to 3.9 m/s and mean gradient 20 to 39 mmHg."
+   ],
+   "objective": "Severe AS: Vmax ≥ 4 m/s, mean gradient ≥ 40 mmHg, AVA ≤ 1.0 cm².",
+   "refs": "Study Guide Ch 5, Aortic stenosis",
+   "mediaNote": "CW AS envelope from the apical five-chamber view"
+  },
+  {
+   "id": "PE7-15",
+   "topic": "Aortic stenosis",
+   "stem": "LVOT diameter is 2.2 cm, LVOT VTI 22 cm and AV VTI 110 cm. What is the AVA?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "About 1.5 cm²",
+    "About 0.38 cm²",
+    "About 3.8 cm²",
+    "About 0.76 cm²"
+   ],
+   "answer": "D",
+   "explanation": [
+    "LVOT CSA = 0.785 × 2.2² ≈ 3.8 cm²; AVA = 3.8 × 22 ÷ 110 ≈ 0.76 cm².",
+    "The dimensionless index is 22 ÷ 110 = 0.2, also consistent with severe AS and independent of the LVOT diameter."
+   ],
+   "objective": "AVA = LVOT CSA × LVOT VTI ÷ AV VTI.",
+   "refs": "Study Guide Ch 19, Aortic stenosis",
+   "mediaNote": "PLAX LVOT diameter, PW LVOT VTI and CW AV VTI"
+  },
+  {
+   "id": "PE7-16",
+   "topic": "Aortic regurgitation",
+   "stem": "Which finding indicates severe aortic regurgitation?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Pressure half-time above 500 ms",
+    "Jet width 20% of the LVOT",
+    "Vena contracta width above 6 mm",
+    "Brief early diastolic flow reversal in the descending aorta"
+   ],
+   "answer": "C",
+   "explanation": [
+    "Severe AR criteria include a vena contracta above 6 mm, jet width 65% or more of the LVOT, PHT below 200 ms, holodiastolic reversal in the descending or abdominal aorta, EROA 0.30 cm² or more and regurgitant volume 60 mL or more.",
+    "A PHT above 500 ms and a narrow jet indicate mild AR; brief early diastolic reversal can be normal."
+   ],
+   "objective": "AR vena contracta above 6 mm indicates severe AR.",
+   "refs": "Study Guide Ch 5, Aortic regurgitation",
+   "mediaNote": "Zoomed PLAX color showing a wide AR vena contracta"
+  },
+  {
+   "id": "PE7-17",
+   "topic": "Pulmonic stenosis",
+   "stem": "CW Doppler across the pulmonic valve shows a peak velocity of 4.2 m/s. How severe is the pulmonic stenosis?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Mild",
+    "Severe (peak gradient above 64 mmHg)",
+    "Moderate",
+    "Cannot be graded with CW"
+   ],
+   "answer": "B",
+   "explanation": [
+    "Peak gradient = 4 × 4.2² ≈ 71 mmHg. Severe PS is a peak velocity above 4 m/s (gradient above 64 mmHg); mild is below 3 m/s (below 36 mmHg).",
+    "Remember that PASP = RVSP − PS gradient when PS is present."
+   ],
+   "objective": "Severe PS: peak velocity above 4 m/s or peak gradient above 64 mmHg.",
+   "refs": "Study Guide Ch 7, Pulmonic valve",
+   "mediaNote": "CW Doppler across the pulmonic valve from the PSAX"
+  },
+  {
+   "id": "PE7-18",
+   "topic": "Mitral regurgitation",
+   "stem": "With the aliasing velocity set to about 40 cm/s, the MR PISA radius is 1.0 cm and the MR peak velocity is about 5 m/s. Using the simplified method, what is the EROA?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "0.5 cm², severe",
+    "0.2 cm², mild",
+    "0.3 cm², moderate",
+    "1.0 cm², severe"
+   ],
+   "answer": "A",
+   "explanation": [
+    "Simplified EROA ≈ r² ÷ 2 = 1.0 ÷ 2 = 0.5 cm² when Va is about 40 cm/s and MR velocity about 5 m/s.",
+    "EROA of 0.40 cm² or more indicates severe MR."
+   ],
+   "objective": "Simplified PISA: EROA ≈ r² ÷ 2 (Va about 40 cm/s, MR about 5 m/s).",
+   "refs": "Study Guide Ch 19, Regurgitation (PISA)",
+   "mediaNote": "Zoomed color PISA with a shifted baseline"
+  },
+  {
+   "id": "PE7-19",
+   "topic": "Mitral regurgitation",
+   "stem": "A patient with ischemic cardiomyopathy has secondary MR with EROA 0.45 cm² and regurgitant volume 65 mL. How is it graded by the 2017 ASE criteria?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Moderate",
+    "Mild",
+    "Cannot be graded in secondary MR",
+    "Severe"
+   ],
+   "answer": "D",
+   "explanation": [
+    "The 2017 ASE recommendations use the same thresholds for primary and secondary MR: EROA 0.40 cm² or more and regurgitant volume 60 mL or more are severe.",
+    "Secondary MR is load dependent, so grade it under stable conditions and integrate several parameters."
+   ],
+   "objective": "Severe MR: EROA ≥ 0.40 cm² and RVol ≥ 60 mL, for primary or secondary MR.",
+   "refs": "Study Guide Ch 6, Mitral regurgitation",
+   "mediaNote": "PISA and CW MR signal in a dilated LV"
+  },
+  {
+   "id": "PE7-20",
+   "topic": "Mitral stenosis",
+   "stem": "Which mitral valve area defines severe mitral stenosis in current guidelines?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "2.5 cm² or less",
+    "2.0 cm² or less",
+    "1.5 cm² or less",
+    "0.5 cm² or less only"
+   ],
+   "answer": "C",
+   "explanation": [
+    "Severe MS is an MVA of 1.5 cm² or less (very severe at 1.0 cm² or less), usually with a PHT of 150 ms or more.",
+    "Mean gradient depends on heart rate and flow, so it supports but does not define severity."
+   ],
+   "objective": "Severe MS: MVA ≤ 1.5 cm²; very severe ≤ 1.0 cm².",
+   "refs": "Study Guide Ch 6, Mitral stenosis",
+   "mediaNote": "PSAX planimetry of the mitral orifice"
+  },
+  {
+   "id": "PE7-21",
+   "topic": "Tricuspid regurgitation",
+   "stem": "Which finding indicates severe tricuspid regurgitation?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "A central jet area of 3 cm²",
+    "Vena contracta 7 mm or more",
+    "Normal hepatic vein S wave",
+    "A soft, parabolic CW signal"
+   ],
+   "answer": "B",
+   "explanation": [
+    "Severe TR: vena contracta 7 mm or more, EROA 0.40 cm² or more, large central jet, dense triangular early-peaking CW signal and systolic hepatic vein flow reversal.",
+    "A soft parabolic signal and normal hepatic vein flow suggest milder TR."
+   ],
+   "objective": "Severe TR: vena contracta ≥ 7 mm or EROA ≥ 0.40 cm².",
+   "refs": "Study Guide Ch 7, Tricuspid regurgitation",
+   "mediaNote": "RV inflow view with TR vena contracta"
+  },
+  {
+   "id": "PE7-22",
+   "topic": "Prosthetic valves",
+   "stem": "Which Doppler findings suggest normal function of an aortic bioprosthesis?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "DVI 0.35, acceleration time 70 ms, triangular early-peaking envelope",
+    "DVI 0.20, acceleration time 120 ms, rounded envelope",
+    "Mean gradient 45 mmHg with DVI 0.22",
+    "Leaflet thickening of 4 mm at 3 months"
+   ],
+   "answer": "A",
+   "explanation": [
+    "Normal aortic prosthetic function: DVI 0.30 or more, acceleration time below 80 ms, an early-peaking triangular envelope and an expected gradient for the valve type and size.",
+    "DVI below 0.25, AT above 100 ms and a rounded envelope suggest obstruction."
+   ],
+   "objective": "Normal aortic prosthesis: DVI ≥ 0.30 and AT < 80 ms with an early-peaking envelope.",
+   "refs": "Study Guide Ch 8, Prosthetic valves",
+   "mediaNote": "CW across an aortic bioprosthesis with PW LVOT"
+  },
+  {
+   "id": "PE7-23",
+   "topic": "Prosthetic valves",
+   "stem": "TEE of a normally functioning bileaflet mechanical mitral valve shows small, short-lived regurgitant jets within the sewing ring. What are they?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Paravalvular leak",
+    "Pannus obstruction",
+    "Leaflet thrombosis",
+    "Normal closure and washing jets"
+   ],
+   "answer": "D",
+   "explanation": [
+    "Mechanical valves have built-in washing (leakage) jets that are small, low momentum, symmetric and located within the sewing ring, which help prevent thrombus.",
+    "Paravalvular jets arise outside the sewing ring, are often eccentric and can cause hemolysis or heart failure."
+   ],
+   "objective": "Small, symmetric jets within the sewing ring are normal washing jets of mechanical valves.",
+   "refs": "Study Guide Ch 8, Prosthetic valves",
+   "mediaNote": "TEE ME four-chamber of a bileaflet mitral prosthesis with washing jets"
+  },
+  {
+   "id": "PE7-24",
+   "topic": "Endocarditis",
+   "stem": "Which echo feature most increases embolic risk and may support early surgery in left-sided endocarditis?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "A small fixed vegetation on the tricuspid valve",
+    "Mild valve thickening",
+    "A mobile vegetation above 10 mm, especially on the anterior mitral leaflet",
+    "A small pericardial effusion"
+   ],
+   "answer": "C",
+   "explanation": [
+    "Large (above 10 mm), mobile vegetations, particularly on the anterior mitral leaflet, carry a high embolic risk; vegetations above 10 mm with embolism, or very large ones, are indications to consider early surgery.",
+    "Other surgical indications include heart failure from valve dysfunction, abscess, heart block and uncontrolled infection."
+   ],
+   "objective": "Mobile vegetations above 10 mm, especially on the anterior mitral leaflet, carry high embolic risk.",
+   "refs": "Study Guide Ch 13, Endocarditis",
+   "mediaNote": "TEE ME LAX with a large mobile anterior mitral vegetation"
+  },
+  {
+   "id": "PE7-25",
+   "topic": "Pericardial disease",
+   "stem": "Which finding is most sensitive but least specific for cardiac tamponade?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "RV diastolic collapse",
+    "A plethoric IVC without respiratory variation",
+    "RA systolic collapse lasting more than 1/3 of the cardiac cycle",
+    "Swinging heart"
+   ],
+   "answer": "B",
+   "explanation": [
+    "A plethoric IVC with less than 50% collapse is very sensitive for tamponade, but it is not specific because many conditions raise RAP.",
+    "RV diastolic collapse and prolonged RA collapse are more specific. Tamponade remains a clinical diagnosis supported by echo."
+   ],
+   "objective": "A plethoric IVC is sensitive but not specific for tamponade.",
+   "refs": "Study Guide Ch 10, Tamponade",
+   "mediaNote": "Subcostal IVC M-mode without respiratory variation"
+  },
+  {
+   "id": "PE7-26",
+   "topic": "Pericardial disease",
+   "stem": "The maximal diastolic echo-free pericardial space is 1.5 cm. How large is the effusion?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Moderate (1 to 2 cm)",
+    "Small (below 1 cm)",
+    "Large (above 2 cm)",
+    "Trivial (seen only in systole)"
+   ],
+   "answer": "A",
+   "explanation": [
+    "Effusion size is graded by the largest diastolic echo-free space: small below 1 cm, moderate 1 to 2 cm, large above 2 cm.",
+    "Hemodynamic effect depends on how fast fluid accumulates, not only on size."
+   ],
+   "objective": "Pericardial effusion: small < 1 cm, moderate 1–2 cm, large > 2 cm.",
+   "refs": "Study Guide Ch 10, The pericardium",
+   "mediaNote": "PLAX and PSAX with a moderate circumferential effusion"
+  },
+  {
+   "id": "PE7-27",
+   "topic": "Constriction vs restriction",
+   "stem": "Which tissue Doppler finding favors restrictive cardiomyopathy over constrictive pericarditis?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Septal e′ 12 cm/s",
+    "Lateral e′ lower than septal e′ (annulus reversus)",
+    "Mitral inflow varying 30% with respiration",
+    "Reduced septal e′ (for example 5 cm/s)"
+   ],
+   "answer": "D",
+   "explanation": [
+    "Restrictive cardiomyopathy is a myocardial disease, so e′ is reduced. In constriction, myocardial relaxation is preserved (often e′ of 8 cm/s or more) and septal e′ can exceed lateral e′ (annulus reversus).",
+    "Marked respiratory variation in mitral inflow (above 25%) also favors constriction."
+   ],
+   "objective": "Low e′ favors restriction; preserved e′ and annulus reversus favor constriction.",
+   "refs": "Study Guide Ch 10, Constrictive pericarditis",
+   "mediaNote": "Tissue Doppler of the septal and lateral annulus"
+  },
+  {
+   "id": "PE7-28",
+   "topic": "Aorta",
+   "stem": "A linear echo in the ascending aorta on TTE might be a dissection flap. Which feature suggests a reverberation artifact rather than a true flap?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "It has independent, rapid oscillating motion",
+    "Color Doppler shows different flow on each side",
+    "It moves in parallel with the aortic wall, crosses anatomic borders, and color flow passes through it unchanged",
+    "It is seen in multiple views and with TEE"
+   ],
+   "answer": "C",
+   "explanation": [
+    "Reverberation artifacts lie at a multiple of the distance to a strong reflector, move in parallel with it and do not alter color flow. M-mode can show their motion tracking the reflector.",
+    "A true flap has independent motion, divides flow into two lumens and is reproducible in multiple planes."
+   ],
+   "objective": "Artifacts move with the reflector and do not separate color flow; true flaps move independently and divide flow.",
+   "refs": "Study Guide Ch 15.6, Reverberations",
+   "mediaNote": "PLAX ascending aorta with a linear reverberation and M-mode"
+  },
+  {
+   "id": "PE7-29",
+   "topic": "Blunt aortic injury",
+   "stem": "A hemodynamically stable patient after a high-speed deceleration injury has a widened mediastinum. Which imaging is the first-line test for blunt aortic injury?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "TTE",
+    "CT angiography (MDCT)",
+    "FAST exam",
+    "Chest radiograph only"
+   ],
+   "answer": "B",
+   "explanation": [
+    "MDCT angiography is first line for suspected blunt aortic injury. TEE is first line only in unstable patients who cannot go to CT.",
+    "TTE should not be used to evaluate blunt aortic injury because of limited resolution and coverage of the aorta."
+   ],
+   "objective": "MDCT is first line for blunt aortic injury; TEE if unstable; TTE is inadequate.",
+   "refs": "Study Guide Ch 14.7, Blunt aortic injury",
+   "mediaNote": ""
+  },
+  {
+   "id": "PE7-30",
+   "topic": "Mechanical support",
+   "stem": "Which echo finding is an absolute contraindication to intra-aortic balloon pump placement?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Aortic dissection",
+    "Mild mitral regurgitation",
+    "LV ejection fraction of 20%",
+    "Small pericardial effusion"
+   ],
+   "answer": "A",
+   "explanation": [
+    "Aortic dissection is an absolute contraindication to an IABP; moderate or worse AR is also a contraindication because diastolic augmentation worsens regurgitation.",
+    "Severe LV dysfunction is a common indication, not a contraindication."
+   ],
+   "objective": "Aortic dissection and significant AR contraindicate an IABP.",
+   "refs": "Study Guide Ch 13, Mechanical circulatory support",
+   "mediaNote": "TEE descending aorta short axis with an intimal flap"
+  },
+  {
+   "id": "PE7-31",
+   "topic": "Catheters",
+   "stem": "How can ultrasound confirm a central venous catheter tip position at the cavoatrial junction at the bedside?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Seeing the catheter in the femoral vein",
+    "Absence of lung sliding",
+    "A hyperechoic IVC wall",
+    "Rapid saline flush producing turbulent bubbles in the RA within about 2 seconds"
+   ],
+   "answer": "D",
+   "explanation": [
+    "Injecting agitated or rapidly flushed saline through the line and seeing opacification of the RA within about 2 seconds supports a central position; a delay suggests malposition.",
+    "Ultrasound can also exclude pneumothorax by confirming lung sliding after insertion."
+   ],
+   "objective": "Rapid atrial swirl within about 2 seconds of a saline flush supports central catheter position.",
+   "refs": "Study Guide Ch 13, Catheters and devices",
+   "mediaNote": "Subcostal four-chamber during a saline flush"
+  },
+  {
+   "id": "PE7-32",
+   "topic": "Congenital",
+   "stem": "About what proportion of adults have a patent foramen ovale?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "About 2%",
+    "About 50%",
+    "About 25%",
+    "About 75%"
+   ],
+   "answer": "C",
+   "explanation": [
+    "Autopsy data show a PFO in about 25% to 27% of adults. A PFO results from incomplete fusion of the septum primum and secundum after birth.",
+    "Atrial septal aneurysm is associated with a higher likelihood of shunting. The ME bicaval view shows the PFO flap well."
+   ],
+   "objective": "PFO prevalence is about 25% in adults.",
+   "refs": "Study Guide Ch 16.4, Right atrium and venous connections",
+   "mediaNote": "TEE bicaval view with bubbles crossing a PFO"
+  },
+  {
+   "id": "PE7-33",
+   "topic": "Congenital",
+   "stem": "Parasternal long-axis M-mode of the aortic valve shows an eccentric diastolic closure line. What should you suspect?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Severe aortic stenosis",
+    "Bicuspid aortic valve",
+    "Subaortic membrane",
+    "Aortic regurgitation"
+   ],
+   "answer": "B",
+   "explanation": [
+    "An eccentric closure line on aortic valve M-mode suggests a bicuspid valve with a raphe. Confirm in the short-axis view (two cusps, fish-mouth opening).",
+    "A subaortic membrane causes early systolic partial closure; HOCM causes mid-systolic closure."
+   ],
+   "objective": "Eccentric aortic valve closure on M-mode suggests a bicuspid valve.",
+   "refs": "Study Guide Ch 15.3, Bicuspid aortic valve",
+   "mediaNote": "M-mode through the aortic valve with an eccentric closure line"
+  },
+  {
+   "id": "PE7-34",
+   "topic": "Shock",
+   "stem": "In a hypotensive patient, LV end-diastolic dimension is normal while end-systolic dimension is small, with a hyperdynamic LV. What does this pattern suggest?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Low afterload (distributive shock) with adequate preload",
+    "Severe hypovolemia",
+    "Cardiogenic shock",
+    "Tamponade"
+   ],
+   "answer": "A",
+   "explanation": [
+    "A small end-systolic volume with a normal end-diastolic volume suggests adequate preload and low afterload, as in distributive shock.",
+    "Hypovolemia reduces both end-diastolic and end-systolic dimensions (with LVEDA index below about 5.5 cm²/m²)."
+   ],
+   "objective": "Normal LVIDd with small LVIDs suggests low afterload (distributive shock).",
+   "refs": "Study Guide Ch 14.1, Distributive",
+   "mediaNote": "PLAX M-mode with normal LVIDd and small LVIDs"
+  },
+  {
+   "id": "PE7-35",
+   "topic": "Fluid responsiveness",
+   "stem": "In a ventilated patient, a 15-second end-expiratory occlusion test is performed. Which result predicts fluid responsiveness?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "A fall in VTI of 5%",
+    "No change in CO",
+    "An increase in IVC diameter of 10%",
+    "An increase in cardiac output of about 5% (pulse contour) or VTI of about 13% (Doppler)"
+   ],
+   "answer": "D",
+   "explanation": [
+    "Interrupting ventilation at end-expiration removes the cyclic fall in venous return; a rise in CO of about 5% by pulse contour (or about 13% in VTI by Doppler) predicts fluid responsiveness.",
+    "The test works with arrhythmias and low tidal volume but needs a patient who can tolerate a 15-second hold."
+   ],
+   "objective": "End-expiratory occlusion: CO up about 5% (pulse contour) predicts responsiveness.",
+   "refs": "Study Guide Ch 19, Fluid responsiveness methods",
+   "mediaNote": "LVOT VTI before and during an end-expiratory hold"
+  },
+  {
+   "id": "PE7-36",
+   "topic": "Fluid responsiveness",
+   "stem": "How is the SVC collapsibility index calculated on TEE?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "(Dmax − Dmin) ÷ Dmin × 100",
+    "Dmax ÷ Dmin",
+    "(Dmax − Dmin) ÷ Dmax × 100",
+    "(Dmax + Dmin) ÷ 2"
+   ],
+   "answer": "C",
+   "explanation": [
+    "SVC collapsibility = (maximum expiratory diameter − minimum inspiratory diameter) ÷ maximum diameter × 100; about 36% predicted fluid responsiveness in ventilated septic patients.",
+    "IVC distensibility uses Dmin in the denominator (Barbier, 18%), and the Feissel variability uses the mean diameter (12%)."
+   ],
+   "objective": "SVC collapsibility = (Dmax − Dmin) ÷ Dmax.",
+   "refs": "Study Guide Ch 14.2, IVC and SVC",
+   "mediaNote": "TEE SVC long axis with M-mode"
+  },
+  {
+   "id": "PE7-37",
+   "topic": "Heart–lung interactions",
+   "stem": "During positive-pressure ventilation, what is the main cause of the inspiratory increase in arterial pressure (delta up)?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Increased systemic venous return to the RV",
+    "Squeezing of pulmonary blood into the LA and reduced LV afterload, unrelated to fluid responsiveness",
+    "Hypovolemia",
+    "RV failure"
+   ],
+   "answer": "B",
+   "explanation": [
+    "dUp results from increased LV preload (pulmonary blood squeezed toward the LA) and reduced LV afterload during insufflation. It is not related to fluid responsiveness.",
+    "dDown (expiratory fall from a reduced RV output a few beats earlier) reflects preload dependence or an RV afterload effect."
+   ],
+   "objective": "Delta up reflects LV afterload reduction and pulmonary blood squeezing; it does not indicate fluid responsiveness.",
+   "refs": "Study Guide Ch 14.2, Heart–lung interactions",
+   "mediaNote": "Arterial waveform with dUp and dDown marked"
+  },
+  {
+   "id": "PE7-38",
+   "topic": "Myocardial infarction",
+   "stem": "A septic patient with known stable coronary disease has a troponin rise and new hypotension-related ischemia without plaque rupture. Under the Fourth Universal Definition, what type of MI is this?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Type 2 (supply–demand mismatch)",
+    "Type 1",
+    "Type 4",
+    "Type 5"
+   ],
+   "answer": "A",
+   "explanation": [
+    "Type 2 MI results from an imbalance between oxygen supply and demand, as in sepsis, anemia, hypotension or tachyarrhythmia.",
+    "Type 1 is plaque rupture or erosion; type 3 sudden death; type 4 PCI related; type 5 CABG related."
+   ],
+   "objective": "Type 2 MI = supply–demand mismatch without plaque rupture.",
+   "refs": "Study Guide Ch 14.5, Myocardial infarction",
+   "mediaNote": ""
+  },
+  {
+   "id": "PE7-39",
+   "topic": "MI complications",
+   "stem": "On which days after infarction is papillary muscle rupture most likely?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Within the first hour",
+    "After 4 weeks",
+    "Only after reperfusion with PCI",
+    "Days 3 to 7"
+   ],
+   "answer": "D",
+   "explanation": [
+    "Papillary muscle rupture typically occurs 3 to 7 days after MI, usually affecting the posteromedial muscle after an inferior or inferolateral infarct.",
+    "Ventricular septal rupture has a bimodal distribution (first 24 hours and days 3 to 5)."
+   ],
+   "objective": "Papillary muscle rupture typically occurs 3 to 7 days after MI.",
+   "refs": "Study Guide Ch 14.5, Papillary muscle rupture",
+   "mediaNote": "TEE showing a flail mitral leaflet with an attached papillary head"
+  },
+  {
+   "id": "PE7-40",
+   "topic": "Stress echo",
+   "stem": "Why should stress testing ideally be symptom limited rather than stopped at 85% of the age-predicted maximum heart rate?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Stopping at 85% increases false positives",
+    "Symptom-limited tests are safer",
+    "Stopping at 85% decreases the sensitivity for ischemia",
+    "It does not matter for diagnostic accuracy"
+   ],
+   "answer": "C",
+   "explanation": [
+    "Ischemia may only appear at higher workloads, so stopping at 85% of the age-predicted maximum heart rate lowers sensitivity.",
+    "Stop for intolerable symptoms, exhaustion, severe hypertension (220/120 mmHg), symptomatic hypotension or significant arrhythmias."
+   ],
+   "objective": "Stopping at 85% of age-predicted maximum heart rate reduces sensitivity; symptom-limited testing is preferred.",
+   "refs": "Study Guide Ch 14.6, Endpoints",
+   "mediaNote": ""
+  },
+  {
+   "id": "PE7-41",
+   "topic": "Stress echo",
+   "stem": "A stress study shows four images of the same apical four-chamber view labeled rest, low dose, peak and recovery. What type of stress test is this?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Treadmill exercise",
+    "Pharmacologic (dobutamine) stress",
+    "Supine bicycle at peak only",
+    "Vasodilator perfusion imaging with contrast only"
+   ],
+   "answer": "B",
+   "explanation": [
+    "Pharmacologic protocols display the same view at different stages (rest, low dose, peak, recovery).",
+    "Exercise studies typically display four different views (rest and post-exercise) side by side."
+   ],
+   "objective": "Same view at four stages = pharmacologic stress; four different views = exercise stress.",
+   "refs": "Study Guide Ch 14.6, Stress echo",
+   "mediaNote": "Quad-screen dobutamine stress display"
+  },
+  {
+   "id": "PE7-42",
+   "topic": "Trauma",
+   "stem": "How does lung ultrasound compare with supine chest radiography for traumatic pneumothorax?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Ultrasound is more sensitive (about 86% to 100% vs 30% to 86%)",
+    "Ultrasound is less sensitive",
+    "They are equivalent",
+    "Ultrasound cannot detect pneumothorax in trauma"
+   ],
+   "answer": "A",
+   "explanation": [
+    "eFAST detects pneumothorax with much higher sensitivity than supine chest radiography, which misses anterior air.",
+    "Absent sliding, absent lung pulse and no B-lines suggest pneumothorax; a lung point confirms it."
+   ],
+   "objective": "eFAST is more sensitive than supine CXR for traumatic pneumothorax.",
+   "refs": "Study Guide Ch 14.7, E-FAST",
+   "mediaNote": "Anterior lung views with absent sliding and a lung point"
+  },
+  {
+   "id": "PE7-43",
+   "topic": "Cardiac arrest",
+   "stem": "During PEA arrest with a narrow QRS, POCUS shows organized, vigorous LV contraction without a palpable pulse. Which category of causes is most likely?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Severe hyperkalemia",
+    "Sodium-channel blocker toxicity",
+    "Agonal rhythm from pump failure",
+    "Mechanical or obstructive causes such as tamponade, tension pneumothorax or PE (pseudo-PEA)"
+   ],
+   "answer": "D",
+   "explanation": [
+    "Narrow-complex PEA with a hyperdynamic LV suggests a mechanical (RV) problem: tamponade, tension pneumothorax, mechanical hyperinflation or PE. This pseudo-PEA has treatable causes.",
+    "Wide-complex PEA with a hypokinetic LV suggests a metabolic cause (hyperkalemia, sodium-channel blockade) or pump failure."
+   ],
+   "objective": "Narrow-complex PEA with a hyperdynamic LV suggests a mechanical, treatable cause.",
+   "refs": "Study Guide Ch 14.9, Etiology",
+   "mediaNote": "Subcostal clip during a pulse check"
+  },
+  {
+   "id": "PE7-44",
+   "topic": "Lung ultrasound",
+   "stem": "Anterior B-lines are seen bilaterally but lung sliding is absent. Which BLUE profile is this, and what does it suggest?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "B-profile, suggesting cardiogenic edema",
+    "A′-profile, suggesting pneumothorax",
+    "B′-profile, suggesting pneumonia (inflammatory interstitial syndrome)",
+    "Nude profile, suggesting COPD"
+   ],
+   "answer": "C",
+   "explanation": [
+    "The B′-profile is anterior B-lines with abolished sliding, linked to pneumonia (inflammatory adhesions). The B-profile has sliding and suggests hemodynamic edema.",
+    "Because B-lines are present, pneumothorax is excluded at those points."
+   ],
+   "objective": "B′-profile (B-lines without sliding) suggests pneumonia.",
+   "refs": "Study Guide Ch 17.3, BLUE profiles",
+   "mediaNote": "Anterior lung view with B-lines and no sliding on M-mode"
+  },
+  {
+   "id": "PE7-45",
+   "topic": "Lung ultrasound",
+   "stem": "Which condition can abolish lung sliding without a pneumothorax?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Normal tidal ventilation",
+    "Right mainstem intubation (on the left side)",
+    "Pleural effusion with normal lung above it",
+    "Subcutaneous fat"
+   ],
+   "answer": "B",
+   "explanation": [
+    "Absent sliding is sensitive but not specific for pneumothorax. It also occurs with mainstem intubation, apnea, pleurodesis or adhesions, bullous disease, ARDS, overdistension and bronchial obstruction.",
+    "A lung pulse indicates that the pleural layers are in contact, so a pneumothorax is not present at that point."
+   ],
+   "objective": "Absent sliding is not specific for pneumothorax; consider mainstem intubation, apnea and adhesions.",
+   "refs": "Study Guide Ch 17.2, Pneumothorax",
+   "mediaNote": "Left anterior M-mode with lung pulse but no sliding"
+  },
+  {
+   "id": "PE7-46",
+   "topic": "Pleural effusion",
+   "stem": "On M-mode through a pleural effusion, the lung line moves toward the pleural line with each inspiration. What is this sign and what does it suggest?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Sinusoid sign, indicating a free-flowing effusion",
+    "Barcode sign, indicating pneumothorax",
+    "Seashore sign, indicating normal lung",
+    "Spine sign, indicating consolidation"
+   ],
+   "answer": "A",
+   "explanation": [
+    "The sinusoid sign is the respiratory movement of the lung (visceral pleura) toward the parietal pleura on M-mode within an effusion.",
+    "An absent sinusoid sign suggests trapped lung or a viscous effusion."
+   ],
+   "objective": "Sinusoid sign = free-flowing effusion; absent with trapped lung or viscous fluid.",
+   "refs": "Study Guide Ch 17.4, Sinusoid sign",
+   "mediaNote": "M-mode through an effusion with a sinusoidal lung line"
+  },
+  {
+   "id": "PE7-47",
+   "topic": "Artifacts",
+   "stem": "A bright reflector appears at a very shallow depth on the image, although no structure is there. Increasing the imaging depth makes it disappear. What is this artifact and why does the fix work?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Reverberation; deeper imaging adds more reverberations",
+    "Mirror image; deeper imaging changes the angle",
+    "Side lobe; deeper imaging narrows the beam",
+    "Range ambiguity; deeper imaging lowers PRF so echoes return before the next pulse"
+   ],
+   "answer": "D",
+   "explanation": [
+    "Range ambiguity occurs when an echo from a structure deeper than the display returns after the next pulse is sent, so the system places it too shallow.",
+    "Increasing the depth (lowering PRF, lengthening the PRP) allows all echoes to return before the next pulse."
+   ],
+   "objective": "Range ambiguity is corrected by lowering PRF (increasing depth).",
+   "refs": "Study Guide Ch 15.6, Range ambiguity artifact",
+   "mediaNote": ""
+  },
+  {
+   "id": "PE7-48",
+   "topic": "Artifacts",
+   "stem": "Sound passes through a medium slower than soft tissue before reaching a reflector. Where will the reflector be displayed?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Too shallow, with distances underestimated",
+    "In the correct location",
+    "Too deep, with distances overestimated",
+    "Duplicated beside the true structure"
+   ],
+   "answer": "C",
+   "explanation": [
+    "The machine assumes 1540 m/s. In a slower medium, echoes return later than expected, so reflectors are placed too deep (speed error, often seen as a step-off).",
+    "In a faster medium, echoes return early and reflectors are placed too shallow."
+   ],
+   "objective": "Slower medium = reflector placed too deep (speed error).",
+   "refs": "Study Guide Ch 15.6, Speed error artifact",
+   "mediaNote": ""
+  },
+  {
+   "id": "PE7-49",
+   "topic": "TEE",
+   "stem": "In the ME two-chamber view (about 80° to 100°), which statement is correct?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "A2 is always on the left of the image",
+    "P3 is always on the left of the image, and the LA appendage is seen",
+    "The RV is seen in the near field",
+    "The aortic valve is seen in long axis"
+   ],
+   "answer": "B",
+   "explanation": [
+    "The ME two-chamber view shows the LA, LA appendage, LV anterior and inferior walls and the mitral valve with P3 on the left and A1–A2 on the right. The coronary sinus is seen in short axis above the basal inferior wall.",
+    "Turning right gives the bicaval view; turning left gives the LA appendage view."
+   ],
+   "objective": "ME two-chamber: P3 on the left, LAA visible, anterior and inferior LV walls.",
+   "refs": "Study Guide Ch 16.3, ME two-chamber view",
+   "mediaNote": "TEE ME two-chamber view"
+  },
+  {
+   "id": "PE7-50",
+   "topic": "Abdominal POCUS",
+   "stem": "A patient with fever, RUQ pain and jaundice has a common bile duct of 9 mm with intraductal debris. What is the most likely diagnosis?",
+   "image": "",
+   "video": "",
+   "choices": [
+    "Acute cholangitis from biliary obstruction",
+    "Uncomplicated acute cholecystitis",
+    "Normal post-cholecystectomy duct",
+    "Hepatic congestion"
+   ],
+   "answer": "A",
+   "explanation": [
+    "A dilated CBD (above 6 mm, often above 7 mm in cholangitis) with wall thickening or intraductal debris supports acute cholangitis, usually from an obstructing stone.",
+    "Acute cholecystitis shows stones, wall thickening above 3 mm, pericholecystic fluid and a sonographic Murphy sign, often with a normal CBD."
+   ],
+   "objective": "Dilated CBD with intraductal debris suggests cholangitis.",
+   "refs": "Study Guide Ch 18.2, Acute cholangitis",
+   "mediaNote": "RUQ view of a dilated CBD next to the portal vein"
+  }
+ ]
+};
+</script>
+
+<script>
+/* ===================== QUIZ ENGINE (no edits needed) ===================== */
+(function(){
+const Q = QUIZ.questions, N = Q.length, L = "ABCDEFGH";
+const KEY = "ppq_" + QUIZ.id;
+const app = document.getElementById("app");
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const logo = () => QUIZ.logo ? `<a class="logo" href="${esc(QUIZ.logoLink || "#")}" target="_blank" rel="noopener" title="Pulmonary POCUS"><img src="${esc(QUIZ.logo)}" alt="Pulmonary POCUS logo"></a>` : "";
+const ansIdx = q =>L.indexOf(String(q.answer).toUpperCase());
+const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h + ":" + String(m).padStart(2,"0") : m) + ":" + String(x).padStart(2,"0"); };
+
+let S = null;      // active block
+let V = null;      // what the exam screen is showing (S, or a review context)
+let mode = "tutor", tick = null, lastAttempt = null;
+
+const history = () => store.get(KEY + "_hist") || [];
+
+function score(a){
+  let c = 0, w = 0, o = 0;
+  Q.forEach((q,i) => { if (a.ans[i] == null) o++; else if (a.ans[i] === ansIdx(q)) c++; else w++; });
+  return { c, w, o, pct: Math.round(c / N * 100) };
+}
+
+/* ---------- media ---------- */
+function clip(src){
+  const yt = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  if (yt) return `<div class="frame"><iframe src="https://www.youtube.com/embed/${yt[1]}?loop=1&playlist=${yt[1]}&rel=0&playsinline=1" title="Question video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a class="refs" href="https://www.youtube.com/watch?v=${yt[1]}" target="_blank" rel="noopener">Video not playing? Watch on YouTube</a>`;
+  const vm = src.match(/vimeo\.com\/(\d+)/);
+  if (vm) return `<div class="frame"><iframe src="https://player.vimeo.com/video/${vm[1]}?loop=1" allowfullscreen></iframe></div>`;
+  if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) return `<video src="${esc(src)}" autoplay muted loop playsinline controls></video>`;
+  return `<img src="${esc(src)}" alt="Question image" loading="lazy">`;
+}
+function media(...srcs){
+  const list = [].concat(...srcs.map(s => s || [])).filter(Boolean);
+  return list.length ? `<div class="media">${list.map(clip).join("")}</div>` : "";
+}
+
+/* ---------- start screen ---------- */
+function renderStart(){
+  stopTimer();
+  const inprog = store.get(KEY + "_cur"), h = history().slice().reverse(), name = store.get(KEY + "_name") || "";
+  app.innerHTML = `
+  <div class="page">
+    <div class="brand"><div><h1>${esc(QUIZ.title)}</h1><p>${esc(QUIZ.subtitle)}</p></div>${logo()}</div>
+    <div class="card">
+      <div class="field"><label for="nm">Your name (shown on your score report)</label><input id="nm" value="${esc(name)}" placeholder="Optional"></div>
+      <div class="modes">
+        <button class="mode ${mode==="tutor"?"on":""}" data-m="tutor"><b>Study mode</b><span>Untimed. See the answer and explanation after each question.</span></button>
+        <button class="mode ${mode==="timed"?"on":""}" data-m="timed"><b>Timed mode</b><span>${fmt(N*QUIZ.secondsPerQuestion)} for ${N} questions. Explanations at the end, like the real exam.</span></button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="go">Start new block (${N} questions)</button>
+        ${inprog ? `<button class="btn ghost" id="resume">Resume block in progress (${inprog.mode}, item ${inprog.cur+1})</button>` : ""}
+      </div>
+    </div>
+    <div class="card solo">
+      <h2>Your previous attempts</h2>
+      ${h.length ? `<div class="scroll"><table><tr><th>Date</th><th>Mode</th><th>Score</th><th>Correct</th><th>Time</th><th></th></tr>
+        ${h.map(a => { const s = score(a); return `<tr><td>${new Date(a.date).toLocaleString([], {dateStyle:"medium", timeStyle:"short"})}</td><td>${a.mode}</td><td><b>${s.pct}%</b></td><td>${s.c}/${N}</td><td>${fmt(a.elapsed)}</td>
+          <td><button class="btn sm ghost" data-res="${a.id}">Results</button></td></tr>`; }).join("")}</table></div>
+        <div class="actions"><button class="btn sm ghost" id="clr">Clear history</button></div>`
+      : `<p class="muted">No attempts yet. Scores and question reviews are saved in this browser on this device.</p>`}
+    </div>
+  </div>`;
+  app.querySelectorAll(".mode").forEach(b => b.onclick = () => { mode = b.dataset.m; saveName(); renderStart(); });
+  app.querySelector("#go").onclick = () => { saveName(); start(); };
+  const r = app.querySelector("#resume"); if (r) r.onclick = () => { S = inprog; V = S; startTimer(); renderExam(); };
+  app.querySelectorAll("[data-res]").forEach(b => b.onclick = () => renderResults(history().find(a => a.id == b.dataset.res)));
+  const c = app.querySelector("#clr"); if (c) c.onclick = () => confirmBox("Clear all saved attempts?", "This removes your score history from this device.", "Clear", () => { store.del(KEY + "_hist"); renderStart(); });
+}
+function saveName(){ const el = app.querySelector("#nm"); if (el) store.set(KEY + "_name", el.value.trim()); }
+
+function start(){
+  S = { id: Date.now(), name: store.get(KEY + "_name") || "", mode, cur: 0,
+        ans: Array(N).fill(null), sub: Array(N).fill(false), flag: Array(N).fill(false), strike: Q.map(() => []),
+        time: Array(N).fill(0), elapsed: 0, limit: mode === "timed" ? N * QUIZ.secondsPerQuestion : 0, date: Date.now(), nav: false };
+  V = S; save(); startTimer(); renderExam();
+}
+function save(){ if (S) store.set(KEY + "_cur", S); }
+
+/* ---------- timer ---------- */
+function startTimer(){
+  stopTimer();
+  tick = setInterval(() => {
+    if (!S || V !== S) return;
+    S.elapsed++; S.time[S.cur]++;
+    if (S.elapsed % 5 === 0) save();
+    const t = document.getElementById("timer");
+    if (S.mode === "timed"){
+      const left = S.limit - S.elapsed;
+      if (t){ t.textContent = "⏱ " + fmt(left); t.classList.toggle("low", left <= 60); }
+      if (left <= 0){ toast("Time is up"); finish(); }
+    } else if (t) t.textContent = "⏱ " + fmt(S.elapsed);
+  }, 1000);
+}
+function stopTimer(){ if (tick) clearInterval(tick); tick = null; }
+
+/* ---------- exam / review screen ---------- */
+function visible(){
+  const all = [...Array(N).keys()];
+  if (!V.review || V.filter === "all") return all;
+  if (V.filter === "flagged") return all.filter(i => V.flag[i]);
+  return all.filter(i => V.ans[i] !== ansIdx(Q[i]));
+}
+function revealed(i){ return V.review || (V.mode === "tutor" && V.sub[i]); }
+
+function renderExam(){
+  const i = V.cur, q = Q[i], rev = revealed(i), a = V.ans[i], ci = ansIdx(q);
+  const vis = visible(), pos = vis.indexOf(i);
+  const timerTxt = V.review ? "Review" : "⏱ " + fmt(V.mode === "timed" ? V.limit - V.elapsed : V.elapsed);
+  const strike = (V.strike && V.strike[i]) || [];
+  let verdict = "";
+  if (rev){
+    if (a == null) verdict = `<div class="verdict om">Omitted. The correct answer is ${L[ci]}.</div>`;
+    else if (a === ci) verdict = `<div class="verdict ok">Correct</div>`;
+    else verdict = `<div class="verdict bad">Incorrect. The correct answer is ${L[ci]}.</div>`;
+  }
+  app.innerHTML = `
+  <div class="shell">
+    <header class="top">
+      <div class="l">
+        <button class="ic" id="navbtn" aria-label="Question list">☰</button>
+        <div><div class="item">Item ${i+1} of ${N}</div><div class="qid">Question Id: ${esc(q.id || i+1)}</div></div>
+        ${V.review ? "" : `<button class="flagbtn ${V.flag[i]?"on":""}" id="flag">⚑ ${V.flag[i]?"Marked":"Mark"}</button>`}
+      </div>
+      <div class="c">
+        <button class="ic" id="prev" ${pos<=0?"disabled":""} aria-label="Previous">◀</button>
+        <button class="ic" id="next" ${pos>=vis.length-1?"disabled":""} aria-label="Next">▶</button>
+      </div>
+      <div class="r"><span class="timer" id="timer">${timerTxt}</span>${logo()}</div>
+    </header>
+    <div class="body">
+      <aside class="nav ${V.nav?"open":""}" id="nav">
+        ${vis.map(k => {
+          const cls = ["n"]; if (k === i) cls.push("cur"); if (V.ans[k] != null) cls.push("ans");
+          if (revealed(k)){ cls.push("rv", V.ans[k] === ansIdx(Q[k]) ? "ok" : "bad"); }
+          return `<button class="${cls.join(" ")}" data-go="${k}">${k+1}${V.flag[k]?' <span class="fl">⚑</span>':""}</button>`;
+        }).join("")}
+      </aside>
+      <main class="main" id="main"><div class="qwrap">
+        <p class="stem">${esc(q.stem)}</p>
+        ${media(q.image, q.video)}${(!q.image && !q.video && q.mediaNote && /[?&]edit/.test(location.search)) ? `<div class="slot" style="border:2px dashed #b58900;border-radius:6px;padding:10px;margin:8px 0;color:#7a5c00;font-size:.9em"><b>Media slot ${esc(q.id)}:</b> ${esc(q.mediaNote)}</div>` : ""}
+        <div class="choices">
+          ${q.choices.map((c,k) => {
+            const cls = ["ch"];
+            if (rev){ if (k === ci) cls.push("ok"); else if (k === a) cls.push("bad"); }
+            else if (k === a) cls.push("sel");
+            if (!rev && strike.includes(k)) cls.push("strike");
+            const mark = rev ? (k === ci ? "✓" : k === a ? "✗" : "") : "";
+            return `<button class="${cls.join(" ")}" data-k="${k}" ${rev?"disabled":""}>
+              ${rev ? `<span class="mk">${mark}</span>` : `<span class="radio"></span>`}
+              <span class="txt"><b>${L[k]}.</b> ${esc(c)}</span></button>`;
+          }).join("")}
+        </div>
+        ${!rev ? `<p class="hint">Tip: right-click (or long-press) a choice to cross it out. Keys A to ${L[q.choices.length-1]} select, arrow keys move.</p>` : ""}
+        ${!rev && V.mode === "tutor" ? `<button class="btn" id="submit" ${a==null?"disabled":""}>Submit</button>` : ""}
+        ${rev ? `<div class="exp">${verdict}
+          <h3>Explanation</h3>
+          ${[].concat(q.explanation || []).map(p => `<p>${esc(p)}</p>`).join("")}
+          ${media(q.explainImage, q.explainVideo)}
+          ${q.objective ? `<div class="obj"><b>Educational objective</b>${esc(q.objective)}</div>` : ""}
+          ${q.refs ? `<p class="refs">References: ${esc(q.refs)}</p>` : ""}
+          ${V.review && V.time ? `<p class="refs">Time spent on this question: ${fmt(V.time[i])}</p>` : ""}
+        </div>` : ""}
+      </div></main>
+    </div>
+    <footer class="bot">
+      <span class="lab hidesm">${V.review ? "Reviewing: " + ({all:"all questions", incorrect:"incorrect and omitted", flagged:"marked questions"})[V.filter] : (V.mode === "tutor" ? "Study mode" : "Timed mode")}</span>
+      ${V.review ? `<button class="btn ghost sm" id="back">Back to results</button>` : `<button class="btn red sm" id="end">End block</button>`}
+    </footer>
+  </div>`;
+
+  const $ = s => app.querySelector(s);
+  $("#navbtn").onclick = () => { V.nav = !V.nav; $("#nav").classList.toggle("open", V.nav); };
+  $("#prev").onclick = () => go(vis[pos-1]);
+  $("#next").onclick = () => go(vis[pos+1]);
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { if (window.innerWidth <= 760) V.nav = false; go(+b.dataset.go); });
+  app.querySelectorAll(".ch").forEach(b => {
+    b.onclick = () => { if (rev) return; V.ans[i] = +b.dataset.k; V.strike[i] = strike.filter(x => x !== +b.dataset.k); save(); renderExam(); };
+    b.oncontextmenu = e => { if (rev) return; e.preventDefault(); const k = +b.dataset.k;
+      V.strike[i] = strike.includes(k) ? strike.filter(x => x !== k) : strike.concat(k);
+      if (V.ans[i] === k) V.ans[i] = null; save(); renderExam(); };
+  });
+  if ($("#flag")) $("#flag").onclick = () => { V.flag[i] = !V.flag[i]; save(); renderExam(); };
+  if ($("#submit")) $("#submit").onclick = () => { V.sub[i] = true; save(); renderExam(); };
+  if ($("#end")) $("#end").onclick = () => {
+    const left = V.ans.filter(x => x == null).length;
+    confirmBox("End this block?", left ? `You have ${left} unanswered question${left>1?"s":""}. They will be scored as omitted.` : "All questions are answered.", "End block", finish);
+  };
+  if ($("#back")) $("#back").onclick = () => renderResults(V.attempt);
+}
+function go(k){ if (k == null) return; V.cur = k; save(); renderExam(); const m = document.getElementById("main"); if (m) m.scrollTop = 0; }
+
+document.addEventListener("keydown", e => {
+  if (!V || !document.getElementById("main") || document.querySelector(".modalbg")) return;
+  if (e.target.tagName === "INPUT") return;
+  const vis = visible(), pos = vis.indexOf(V.cur);
+  if (e.key === "ArrowRight" || e.key === "ArrowDown"){ e.preventDefault(); go(vis[pos+1]); }
+  else if (e.key === "ArrowLeft" || e.key === "ArrowUp"){ e.preventDefault(); go(vis[pos-1]); }
+  else if (!revealed(V.cur)){
+    const k = L.indexOf(e.key.toUpperCase());
+    if (k >= 0 && k < Q[V.cur].choices.length){ V.ans[V.cur] = k; save(); renderExam(); }
+    else if (e.key === "Enter" && V.mode === "tutor" && V.ans[V.cur] != null){ V.sub[V.cur] = true; save(); renderExam(); }
+  }
+});
+
+/* ---------- finish + results ---------- */
+function finish(){
+  stopTimer();
+  const a = { id: S.id, date: S.date, name: S.name, mode: S.mode, ans: S.ans, flag: S.flag, time: S.time, elapsed: S.elapsed };
+  const h = history().filter(x => x.id !== a.id); h.push(a); store.set(KEY + "_hist", h);
+  store.del(KEY + "_cur"); S = null;
+  closeModal(); renderResults(a);
+}
+
+function renderResults(a){
+  if (!a) return renderStart();
+  stopTimer(); V = null; lastAttempt = a;
+  const s = score(a), answered = N - s.o;
+  app.innerHTML = `
+  <div class="page">
+    <div class="brand"><div><h1>Score report: ${esc(QUIZ.title)}</h1>
+      <p>${a.name ? esc(a.name) + " | " : ""}${new Date(a.date).toLocaleString([], {dateStyle:"medium", timeStyle:"short"})} | ${a.mode === "tutor" ? "Study" : "Timed"} mode</p></div>${logo()}</div>
+    <div class="card">
+      <div class="scorebox">
+        <div><div class="big">${s.pct}%</div><div class="muted">Your score</div></div>
+        <div class="stats">
+          <div class="stat"><b style="color:var(--ok)">${s.c}</b><span>Correct</span></div>
+          <div class="stat"><b style="color:var(--bad)">${s.w}</b><span>Incorrect</span></div>
+          <div class="stat"><b>${s.o}</b><span>Omitted</span></div>
+          <div class="stat"><b>${fmt(a.elapsed)}</b><span>Total time</span></div>
+          <div class="stat"><b>${fmt(answered ? a.elapsed / N : 0)}</b><span>Avg per question</span></div>
+        </div>
+      </div>
+      <div class="meter"><i style="width:${s.c/N*100}%;background:var(--ok)"></i><i style="width:${s.w/N*100}%;background:var(--bad)"></i><i style="width:${s.o/N*100}%;background:#c3cad4"></i></div>
+      <div class="actions noprint">
+        <button class="btn" data-rv="all">Review all questions</button>
+        <button class="btn ghost" data-rv="incorrect">Review incorrect (${s.w + s.o})</button>
+        <button class="btn ghost" data-rv="flagged">Review marked (${a.flag.filter(Boolean).length})</button>
+        <button class="btn ghost" id="print">Print / save PDF</button>
+        <button class="btn ghost" id="home">Back to start</button>
+      </div>
+    </div>
+    <div class="card solo">
+      <h2>Question breakdown</h2>
+      <div class="scroll"><table>
+        <tr><th>#</th><th>Topic</th><th>Your answer</th><th>Correct</th><th>Result</th><th>Time</th></tr>
+        ${Q.map((q,i) => { const u = a.ans[i], ok = u === ansIdx(q);
+          return `<tr class="click" data-q="${i}"><td>${i+1}${a.flag[i]?' <span style="color:var(--flag)">⚑</span>':""}</td><td>${esc(q.topic || q.id)}</td>
+            <td>${u == null ? "None" : L[u]}</td><td>${L[ansIdx(q)]}</td>
+            <td>${u == null ? '<span class="pill om">Omitted</span>' : ok ? '<span class="pill ok">Correct</span>' : '<span class="pill bad">Incorrect</span>'}</td>
+            <td>${fmt(a.time[i])}</td></tr>`; }).join("")}
+      </table></div>
+      <p class="muted noprint">Tap any row to review that question with its explanation.</p>
+    </div>
+  </div>`;
+  app.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => openReview(a, b.dataset.rv, null));
+  app.querySelectorAll("[data-q]").forEach(r => r.onclick = () => openReview(a, "all", +r.dataset.q));
+  app.querySelector("#print").onclick = () => window.print();
+  app.querySelector("#home").onclick = renderStart;
+  window.scrollTo(0, 0);
+}
+
+function openReview(a, filter, at){
+  V = { review: true, attempt: a, filter, mode: a.mode, ans: a.ans, flag: a.flag, time: a.time, sub: Array(N).fill(true), strike: Q.map(() => []), cur: 0, nav: false };
+  const vis = visible();
+  if (!vis.length){ V = null; toast(filter === "flagged" ? "No marked questions in this attempt" : "No incorrect questions. Nice work!"); return; }
+  V.cur = at != null ? at : vis[0];
+  renderExam();
+}
+
+/* ---------- helpers ---------- */
+function toast(msg){ const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+function closeModal(){ const m = document.querySelector(".modalbg"); if (m) m.remove(); }
+function confirmBox(title, body, okText, onOk){
+  closeModal();
+  const d = document.createElement("div"); d.className = "modalbg";
+  d.innerHTML = `<div class="modal"><h3>${esc(title)}</h3><p class="muted">${esc(body)}</p>
+    <div class="actions"><button class="btn ghost" id="mc">Cancel</button><button class="btn red" id="mo">${esc(okText)}</button></div></div>`;
+  document.body.appendChild(d);
+  d.querySelector("#mc").onclick = closeModal;
+  d.querySelector("#mo").onclick = () => { closeModal(); onOk(); };
+  d.onclick = e => { if (e.target === d) closeModal(); };
+}
+
+renderStart();
+})();
+</script>
+</body>
+</html>
